@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .page-title {
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        /* Card layout for each field */
+        .field-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .field-card label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 14px !important;
+            border-radius: 10px !important;
+            border: 1px solid #ccc !important;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #667eea !important;
+            box-shadow: none !important;
+        }
+
+        textarea {
+            height: 90px !important;
+            resize: none;
+        }
+
+        /* Action buttons area */
+        .action-bar {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            margin-top: 25px;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+            text-align: right;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #28a745, #4cd964);
+            border: none;
+            padding: 11px 26px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            padding: 11px 26px;
+            border-radius: 25px;
+            color: white;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h3 class="page-title">Create New Project</h3>
+
+    <!-- Form still required for backend -->
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            {% for field in form %}
+            <div class="col-md-6">
+                <div class="field-card">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="action-bar">
+            <button type="submit" class="btn btn-save">Save Project</button>
+            <a href="{% url 'pm_dashboard' %}" class="btn btn-cancel">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
+

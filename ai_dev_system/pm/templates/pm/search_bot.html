@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>AI Employee Search Bot</title>
+
+```
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body{
+        background:#eef2f7;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container-box{
+        max-width:900px;
+        margin:60px auto;
+        background:white;
+        padding:40px;
+        border-radius:10px;
+        box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .title{
+        text-align:center;
+        font-weight:bold;
+        margin-bottom:25px;
+    }
+
+    .result-card{
+        background:#f8f9fa;
+        border-radius:8px;
+        padding:15px;
+        margin-bottom:10px;
+        border-left:4px solid #0d6efd;
+    }
+
+    .summary-box{
+        background:#f1f5ff;
+        padding:20px;
+        border-radius:8px;
+        margin-top:20px;
+    }
+
+    .no-result{
+        text-align:center;
+        margin-top:20px;
+        color:#888;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container-box">
+
+```
+<h2 class="title">AI Employee Search Bot</h2>
+
+<form method="GET">
+
+    <div class="input-group mb-3">
+        <input type="text"
+               name="query"
+               class="form-control"
+               placeholder="Example: find business analyst with banking project or summary of Rahul"
+               value="{{ request.GET.query|default:'' }}">
+
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+
+</form>
+
+{% if summary %}
+<div class="summary-box">
+    <h5>Employee Summary</h5>
+    <p style="white-space:pre-line;">{{ summary }}</p>
+</div>
+{% endif %}
+
+{% if results %}
+<div class="mt-4">
+
+    <h5 class="mb-3">Recommended Employees</h5>
+
+    {% for emp in results %}
+    <div class="result-card">
+
+        <strong>{{ emp.username }}</strong><br>
+
+        Role: {{ emp.get_employee_role_display }}<br>
+
+        Skills: {{ emp.skills }}<br>
+
+        Experience: {{ emp.work_experience }}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% elif request.GET.query %}
+    <div class="no-result">
+        No employees found for your search.
+    </div>
+{% endif %}
+```
+
+</div>
+
+</body>
+</html>

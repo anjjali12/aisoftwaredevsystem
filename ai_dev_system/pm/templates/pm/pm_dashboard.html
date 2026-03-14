@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manager · Dashboard</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === SIDEBAR (dark professional) === */
+        .sidebar {
+            width: 260px;
+            background: #0f172a;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            padding: 2rem 1rem;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s;
+        }
+
+        .sidebar .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 12px;
+            margin-bottom: 2.5rem;
+        }
+
+        .sidebar .logo-area i {
+            font-size: 1.8rem;
+            color: #3b82f6;
+        }
+
+        .sidebar .logo-area span {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .sidebar .nav-item {
+            margin-bottom: 6px;
+        }
+
+        .sidebar .nav-link {
+            color: #cbd5e1;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+
+        .sidebar .nav-link i {
+            font-size: 1.3rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: #1e293b;
+            color: white;
+        }
+
+        .sidebar .nav-link.active {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 8px 14px -4px rgba(37,99,235,0.3);
+        }
+
+        .sidebar .logout-section {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+        }
+
+        .sidebar .logout-section .nav-link {
+            color: #f87171;
+        }
+        .sidebar .logout-section .nav-link:hover {
+            background: #2d1f1f;
+            color: #fecaca;
+        }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem 2.2rem;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .page-header h2 {
+            font-weight: 600;
+            color: #0b1b33;
+            margin: 0;
+            font-size: 1.9rem;
+        }
+
+        .page-header .date-badge {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            color: #2d3a5e;
+            border: 1px solid #e9eef2;
+        }
+
+        /* === STAT CARDS (with pastel backgrounds) === */
+        .stat-card {
+            border: none;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+            transition: 0.15s;
+            border: 1px solid #ffffff50;
+            backdrop-filter: blur(2px);
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.06);
+        }
+
+        /* background color classes for stat cards */
+        .bg-soft-blue { background-color: #e6f0fa; }
+        .bg-soft-green { background-color: #e0f2e0; }
+        .bg-soft-yellow { background-color: #fff9e0; }
+        .bg-soft-red { background-color: #ffe6e6; }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            background: white; /* white background for icon to pop */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .stat-label {
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f1829;
+            line-height: 1.2;
+        }
+
+        /* === ACTION CARDS === */
+        .action-card {
+            border: none;
+            border-radius: 24px;
+            background: white;
+            padding: 1.5rem;
+            transition: 0.2s;
+            height: 100%;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+            border: 1px solid #edf2f7;
+        }
+
+        .action-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 28px -8px rgba(0,34,64,0.12);
+            border-color: #cbd5e1;
+        }
+
+        .action-card i.bi {
+            font-size: 2.2rem;
+            background: #eef2ff;
+            padding: 12px;
+            border-radius: 18px;
+            color: #2563eb;
+            margin-bottom: 1.3rem;
+        }
+
+        .action-card h5 {
+            font-weight: 600;
+            color: #1e2b45;
+        }
+
+        .action-card p {
+            color: #5b6f8c;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-soft-primary {
+            background: #eef2ff;
+            color: #2563eb;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.15s;
+        }
+        .btn-soft-primary:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #8a9bb5;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR (dark, with logout) -->
+<div class="sidebar">
+    <div class="logo-area">
+        <i class="bi bi-folder2-open"></i>
+        <span>Project Mgr</span>
+    </div>
+
+    <div class="nav flex-column">
+    <a href="#" class="nav-link active">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+    <a href="{% url 'create_project' %}" class="nav-link">
+        <i class="bi bi-plus-circle"></i> Create Project
+    </a>
+    <a href="{% url 'view_projects' %}" class="nav-link">
+        <i class="bi bi-eye"></i> View Projects
+    </a>
+    <a href="{% url 'team_list' %}" class="nav-link">
+        <i class="bi bi-people"></i> Team Management
+    </a>
+    <a href="{% url 'assign_team_to_project' %}" class="nav-link">
+        <i class="bi bi-person-plus"></i> Team Assignment
+    </a>
+    <a href="{% url 'create_task' %}" class="nav-link">
+        <i class="bi bi-check2-square"></i> Task Creation
+    </a>
+    <a href="{% url 'task_list' %}" class="nav-link">
+        <i class="bi bi-list-task"></i> Task List
+    </a>
+    <a href="{% url 'search_bot' %}" class="nav-link">
+        <i class="bi bi-robot"></i> AI Search Bot
+    </a>
+</div>
+
+    <div class="logout-section">
+        <a href="{% url 'logout' %}" class="nav-link">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <div class="page-header">
+        <h2>Dashboard</h2>
+        <div class="date-badge">
+            <i class="bi bi-calendar3 me-2"></i> {% now "j F Y" %}
+        </div>
+    </div>
+
+    <!-- STATISTICS CARDS with pastel backgrounds -->
+    <div class="row g-4 mb-5">
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card bg-soft-blue">
+                <div class="stat-icon" style="color: #0369a1;">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+                <div class="stat-label">Total Projects</div>
+                <div class="stat-number">{{ total_projects|default:0 }}</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card bg-soft-green">
+                <div class="stat-icon" style="color: #166534;">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div class="stat-label">Completed Tasks</div>
+                <div class="stat-number">{{ completed_tasks|default:0 }}</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card bg-soft-yellow">
+                <div class="stat-icon" style="color: #854d0e;">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <div class="stat-label">In Progress</div>
+                <div class="stat-number">{{ in_progress_tasks|default:0 }}</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-card bg-soft-red">
+                <div class="stat-icon" style="color: #b91c1c;">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <div class="stat-label">Pending Tasks</div>
+                <div class="stat-number">{{ pending_tasks|default:0 }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTION CARDS (unchanged) -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="action-card">
+                <i class="bi bi-plus-square"></i>
+                <h5>Create New Project</h5>
+                <p>Start a new project from scratch.</p>
+                <a href="{% url 'create_project' %}" class="btn btn-soft-primary">Create</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="action-card">
+                <i class="bi bi-collection"></i>
+                <h5>View Projects</h5>
+                <p>See all your ongoing projects.</p>
+                <a href="{% url 'view_projects' %}" class="btn btn-soft-primary">View</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="action-card">
+                <i class="bi bi-people"></i>
+                <h5>Team Management</h5>
+                <p>Manage members and roles.</p>
+                <a href="{% url 'team_list' %}" class="btn btn-soft-primary">Manage</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="action-card">
+                <i class="bi bi-person-workspace"></i>
+                <h5>Team Assignment</h5>
+                <p>Assign employees to projects.</p>
+                <a href="{% url 'assign_team_to_project' %}" class="btn btn-soft-primary">Assign</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="action-card">
+                <i class="bi bi-card-checklist"></i>
+                <h5>Task Creation</h5>
+                <p>Create new tasks for teams.</p>
+                <a href="{% url 'create_task' %}" class="btn btn-soft-primary">Create</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="action-card">
+                <i class="bi bi-list-columns"></i>
+                <h5>Task List</h5>
+                <p>View all tasks and status.</p>
+                <a href="{% url 'task_list' %}" class="btn btn-soft-primary">View</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="bi bi-dot"></i> Project Manager · streamlined workflow
+    </div>
+
+</div>
+
+</body>
+</html>
